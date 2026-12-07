@@ -62,16 +62,11 @@ function VersionManager() {
 
   const handleClose = () => {
     setOpen(false);
-    if (returnType === "dashboard") {
-      setTimeout(() => {
-        window.location.href = "/clients/main";
-      });
-    } else {
-      setTimeout(() => {
-        window.location.href = "/clients/content";
-      }, 300);
-    }
+    setTimeout(() => {
+      window.location = document.referrer;
+    }, 300);
   };
+
   const getProjectSummaries = async () => {
     setRepoPath(path);
     const summariesResponse = await getJson(
